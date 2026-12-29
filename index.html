@@ -1,1 +1,276 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAIN | ICLR 2027</title>
+
+    <style>
+        :root {
+            --primary: #6654c7;
+            --secondary: #438edb;
+            --text: #182238;
+            --muted: #64748b;
+            --background: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px max(5%, calc((100% - 1100px) / 2));
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 95px 24px 80px;
+            background:
+                radial-gradient(ellipse at 20% 10%,
+                #e7e4ff, transparent 60%),
+                radial-gradient(ellipse at 90% 90%,
+                #dceeff, transparent 60%),
+                #f8fafc;
+        }
+
+        .conference {
+            display: inline-block;
+            padding: 8px 18px;
+            border: 1px solid #c9c3ed;
+            border-radius: 30px;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.65);
+        }
+
+        .hero h1 {
+            font-size: clamp(72px, 10vw, 112px);
+            margin: 22px 0 12px;
+            letter-spacing: -5px;
+            background: linear-gradient(
+                120deg, var(--primary), var(--secondary)
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            font-size: clamp(26px, 4vw, 42px);
+            margin: 12px 0;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 19px;
+            line-height: 1.7;
+        }
+
+        /* Animated target stream */
+        .stream {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px auto 20px;
+        }
+
+        .sample {
+            width: clamp(18px, 5vw, 38px);
+            aspect-ratio: 1;
+            border-radius: 9px;
+            background: #a9a0e5;
+            animation: streamFlow 2.4s ease-in-out infinite;
+            animation-delay: calc(var(--i) * 0.15s);
+        }
+
+        .sample:nth-child(n+4) {
+            background: #92b8e9;
+        }
+
+        .sample:nth-child(n+7) {
+            background: #8bcebc;
+        }
+
+        @keyframes streamFlow {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 0.55;
+            }
+
+            50% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        .stream-label {
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* Research highlights */
+        .tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 35px;
+        }
+
+        .tag {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 25px;
+            padding: 9px 16px;
+            color: #475569;
+            font-size: 13px;
+        }
+
+        /* Content */
+        section.content {
+            max-width: 1050px;
+            margin: auto;
+            padding: 65px 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            letter-spacing: -0.8px;
+        }
+
+        .placeholder {
+            border: 1px dashed #cbd5e1;
+            background: white;
+            border-radius: 20px;
+            padding: 55px 20px;
+            text-align: center;
+            color: var(--muted);
+            margin-top: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #e2e8f0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sample {
+                animation: none;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">GAIN.</div>
+        <div>
+            <a href="#overview">Overview</a>
+            <a href="#method">Method</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="overview">
+
+        <span class="conference">
+            ICLR 2027
+        </span>
+
+        <h1>GAIN</h1>
+
+        <h2>Adapt to a Changing World.</h2>
+
+        <p class="subtitle">
+            Continual Test-Time Adaptation
+        </p>
+
+        <div class="stream" aria-hidden="true">
+            <div class="sample" style="--i:0"></div>
+            <div class="sample" style="--i:1"></div>
+            <div class="sample" style="--i:2"></div>
+            <div class="sample" style="--i:3"></div>
+            <div class="sample" style="--i:4"></div>
+            <div class="sample" style="--i:5"></div>
+            <div class="sample" style="--i:6"></div>
+            <div class="sample" style="--i:7"></div>
+            <div class="sample" style="--i:8"></div>
+        </div>
+
+        <div class="stream-label">
+            EVOLVING TARGET STREAM
+        </div>
+
+        <div class="tags">
+            <span class="tag">Backpropagation-Free</span>
+            <span class="tag">Source-Free</span>
+            <span class="tag">Continual Adaptation</span>
+        </div>
+
+    </header>
+
+    <section class="content" id="method">
+
+        <h2 class="section-title">
+            Interactive Method Overview
+        </h2>
+
+        <div class="placeholder">
+            Interactive pipeline visualization coming soon.
+        </div>
+
+    </section>
+
+    <footer>
+        GAIN · ICLR 2027 · Project page under development
+    </footer>
+
+</body>
+</html>
