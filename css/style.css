@@ -275,3 +275,29 @@ footer {
     color: var(--muted);
 }
 
+
+
+/* Abstract */
+
+.abstract-text {
+    max-width: 920px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.9;
+    text-align: justify;
+    color: #475569;
+}
+
+.abstract-text strong {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .abstract-text {
+        text-align: left;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+}
+
