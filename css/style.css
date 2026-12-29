@@ -242,3 +242,36 @@ footer {
         transition: none;
     }
 }
+
+
+/* Author links and contribution notes */
+
+.authors a {
+    color: #515ca6;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.authors a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.authors sup {
+    margin-left: 2px;
+    font-size: 11px;
+    color: var(--text);
+}
+
+.author-notes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
