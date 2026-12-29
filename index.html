@@ -1,244 +1,276 @@
 
-:root {
-    --primary: #6554bd;
-    --secondary: #438edb;
-    --text: #182238;
-    --muted: #64748b;
-    --border: #e4e7ef;
-    --background: #ffffff;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAIN | ICLR 2027</title>
 
-* {
-    box-sizing: border-box;
-}
+    <style>
+        :root {
+            --primary: #6654c7;
+            --secondary: #438edb;
+            --text: #182238;
+            --muted: #64748b;
+            --background: #f8fafc;
+        }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 85px;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-    margin: 0;
-    font-family: "Inter", "Segoe UI", Arial, sans-serif;
-    color: var(--text);
-    background: var(--background);
-    line-height: 1.6;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-/* Navigation */
+        body {
+            margin: 0;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--background);
+        }
 
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 15px max(5%, calc((100% - 1150px) / 2));
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-}
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px max(5%, calc((100% - 1100px) / 2));
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
 
-.logo {
-    color: var(--primary);
-    font-size: 24px;
-    font-weight: 800;
-    text-decoration: none;
-}
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--primary);
+        }
 
-.nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-}
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
 
-.nav-links a {
-    color: var(--muted);
-    font-size: 14px;
-    text-decoration: none;
-}
+        nav a:hover {
+            color: var(--primary);
+        }
 
-.nav-links a:hover {
-    color: var(--primary);
-}
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 95px 24px 80px;
+            background:
+                radial-gradient(ellipse at 20% 10%,
+                #e7e4ff, transparent 60%),
+                radial-gradient(ellipse at 90% 90%,
+                #dceeff, transparent 60%),
+                #f8fafc;
+        }
 
-/* Paper header */
+        .conference {
+            display: inline-block;
+            padding: 8px 18px;
+            border: 1px solid #c9c3ed;
+            border-radius: 30px;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.65);
+        }
 
-.hero {
-    text-align: center;
-    padding: 65px 24px 55px;
-    background:
-        radial-gradient(
-            ellipse at 15% 0%,
-            #efecff 0%,
-            transparent 50%
-        ),
-        radial-gradient(
-            ellipse at 95% 100%,
-            #edf6ff 0%,
-            transparent 50%
-        ),
-        #ffffff;
-}
+        .hero h1 {
+            font-size: clamp(72px, 10vw, 112px);
+            margin: 22px 0 12px;
+            letter-spacing: -5px;
+            background: linear-gradient(
+                120deg, var(--primary), var(--secondary)
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
 
-.conference {
-    display: inline-block;
-    padding: 5px 16px;
-    border-radius: 30px;
-    border: 1px solid #d9d1f4;
-    background: rgba(255, 255, 255, 0.7);
-    color: var(--primary);
-    font-size: 15px;
-    font-weight: 600;
-}
+        .hero h2 {
+            font-size: clamp(26px, 4vw, 42px);
+            margin: 12px 0;
+            letter-spacing: -1px;
+        }
 
-.paper-title {
-    max-width: 1100px;
-    margin: 24px auto;
-    font-size: clamp(28px, 3.5vw, 45px);
-    font-weight: 750;
-    letter-spacing: -1.3px;
-    line-height: 1.25;
-}
+        .subtitle {
+            color: var(--muted);
+            font-size: 19px;
+            line-height: 1.7;
+        }
 
-.title-accent {
-    color: var(--primary);
-}
+        /* Animated target stream */
+        .stream {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px auto 20px;
+        }
 
-.authors {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    margin: 24px auto 12px;
-    color: #515ca6;
-    font-size: 18px;
-}
+        .sample {
+            width: clamp(18px, 5vw, 38px);
+            aspect-ratio: 1;
+            border-radius: 9px;
+            background: #a9a0e5;
+            animation: streamFlow 2.4s ease-in-out infinite;
+            animation-delay: calc(var(--i) * 0.15s);
+        }
 
-.authors sup {
-    font-size: 11px;
-}
+        .sample:nth-child(n+4) {
+            background: #92b8e9;
+        }
 
-.affiliations {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.8;
-}
+        .sample:nth-child(n+7) {
+            background: #8bcebc;
+        }
 
-/* Paper links */
+        @keyframes streamFlow {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 0.55;
+            }
 
-.paper-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 26px;
-}
+            50% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
 
-.paper-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-width: 100px;
-    padding: 9px 20px;
-    border-radius: 30px;
-    color: white;
-    background: #273247;
-    font-size: 14px;
-    text-decoration: none;
-    transition: transform 0.2s, background 0.2s;
-}
+        .stream-label {
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
 
-.paper-button:hover {
-    background: var(--primary);
-    transform: translateY(-3px);
-}
+        /* Research highlights */
+        .tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 35px;
+        }
 
-.paper-button.disabled {
-    background: #e4e7ed;
-    color: #8790a2;
-}
+        .tag {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 25px;
+            padding: 9px 16px;
+            color: #475569;
+            font-size: 13px;
+        }
 
-/* Main sections */
+        /* Content */
+        section.content {
+            max-width: 1050px;
+            margin: auto;
+            padding: 65px 24px;
+        }
 
-.content {
-    max-width: 1100px;
-    margin: auto;
-    padding: 55px 24px;
-}
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            letter-spacing: -0.8px;
+        }
 
-.section-title {
-    margin: 0 0 25px;
-    text-align: center;
-    font-size: 30px;
-    letter-spacing: -0.6px;
-}
+        .placeholder {
+            border: 1px dashed #cbd5e1;
+            background: white;
+            border-radius: 20px;
+            padding: 55px 20px;
+            text-align: center;
+            color: var(--muted);
+            margin-top: 30px;
+        }
 
-.tagline {
-    text-align: center;
-    font-size: clamp(24px, 3vw, 36px);
-    font-weight: 700;
-    letter-spacing: -0.6px;
-}
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #e2e8f0;
+            color: var(--muted);
+            font-size: 13px;
+        }
 
-.tagline span {
-    color: var(--primary);
-}
+        @media (prefers-reduced-motion: reduce) {
+            .sample {
+                animation: none;
+            }
 
-.placeholder {
-    margin-top: 28px;
-    padding: 55px 24px;
-    text-align: center;
-    color: var(--muted);
-    background: #fafaff;
-    border: 1px dashed #d5d8e8;
-    border-radius: 18px;
-}
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
 
-/* Footer */
+<body>
 
-footer {
-    padding: 28px 20px;
-    text-align: center;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 13px;
-}
+    <nav>
+        <div class="logo">GAIN.</div>
+        <div>
+            <a href="#overview">Overview</a>
+            <a href="#method">Method</a>
+        </div>
+    </nav>
 
-/* Mobile layout */
+    <header class="hero" id="overview">
 
-@media (max-width: 600px) {
-    nav {
-        flex-wrap: wrap;
-        gap: 10px;
-    }
+        <span class="conference">
+            ICLR 2027
+        </span>
 
-    .nav-links {
-        gap: 15px;
-    }
+        <h1>GAIN</h1>
 
-    .hero {
-        padding: 40px 18px;
-    }
+        <h2>Adapt to a Changing World.</h2>
 
-    .authors {
-        font-size: 16px;
-    }
+        <p class="subtitle">
+            Continual Test-Time Adaptation
+        </p>
 
-    .content {
-        padding: 35px 18px;
-    }
-}
+        <div class="stream" aria-hidden="true">
+            <div class="sample" style="--i:0"></div>
+            <div class="sample" style="--i:1"></div>
+            <div class="sample" style="--i:2"></div>
+            <div class="sample" style="--i:3"></div>
+            <div class="sample" style="--i:4"></div>
+            <div class="sample" style="--i:5"></div>
+            <div class="sample" style="--i:6"></div>
+            <div class="sample" style="--i:7"></div>
+            <div class="sample" style="--i:8"></div>
+        </div>
 
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
+        <div class="stream-label">
+            EVOLVING TARGET STREAM
+        </div>
 
-    .paper-button {
-        transition: none;
-    }
-}
+        <div class="tags">
+            <span class="tag">Backpropagation-Free</span>
+            <span class="tag">Source-Free</span>
+            <span class="tag">Continual Adaptation</span>
+        </div>
+
+    </header>
+
+    <section class="content" id="method">
+
+        <h2 class="section-title">
+            Interactive Method Overview
+        </h2>
+
+        <div class="placeholder">
+            Interactive pipeline visualization coming soon.
+        </div>
+
+    </section>
+
+    <footer>
+        GAIN · ICLR 2027 · Project page under development
+    </footer>
+
+</body>
+</html>
