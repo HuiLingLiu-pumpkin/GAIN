@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="./css/style.css?v=2">
     <link rel="stylesheet" href="./css/teaser.css">
     <link rel="stylesheet" href="./css/pipeline.css">
+    <link rel="stylesheet" href="./css/results.css?v=1">
 </head>
 
 <body>
@@ -25,6 +26,7 @@
 
         <div class="nav-links">
             <a href="#overview">Overview</a>
+            <a href="#teaser">Teaser</a>
             <a href="#abstract">Abstract</a>
             <a href="#method">Method</a>
             <a href="#results">Results</a>
@@ -119,6 +121,14 @@
 
         </div>
 
+        <div class="gain-highlights" aria-label="Key experimental results">
+            <div class="gh-grid">
+                <div class="gh-item"><strong>+17.7 pp</strong><span>Accuracy gain</span><small>vs. frozen source</small></div>
+                <div class="gh-item"><strong>6.0%</strong><span>Calibration error</span><small>Source ECE: 5.4%</small></div>
+                <div class="gh-item"><strong>15.9×</strong><span>Relative speed</span><small>vs. CoTTA</small></div>
+            </div>
+            <p class="gh-context">ImageNet-C · CSC · ViT-B/16 · severity 5 · batch size 64 (Tables 1 &amp; 3)</p>
+        </div>
     </header>
 
     <!-- Interactive Teaser -->
@@ -201,9 +211,8 @@
             Experimental Results
         </h2>
 
-        <div class="placeholder">
-            Interactive results under development.
-        </div>
+        <p class="section-intro">Evaluating continual adaptation across structured, dynamic, mixed-domain, long-horizon and imbalanced shifts.</p>
+        <div id="results-demo" class="placeholder">Loading experimental results…</div>
 
     </section>
 
@@ -212,18 +221,29 @@
 
         <h2 class="section-title">BibTeX</h2>
 
-        <div class="placeholder">
-            Citation information coming soon.
+        <div class="bib-card">
+            <div class="bib-toolbar"><span>Conference paper · ICLR 2027</span><button id="copy-bibtex" class="bib-copy" type="button">Copy BibTeX</button></div>
+            <pre><code id="bibtex-code">@inproceedings{zhang2027not,
+  title     = {Not Every Correction Helps: Gain-Guided Continual Test-Time Adaptation},
+  author    = {Zhang, Youjia and Liu, Huiling and Choi, Soyun and Yoon, Jaehong and Hong, Sungeun},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=JzjNi4rkcX}
+}</code></pre>
         </div>
+        <p id="bibtex-status" class="bib-note" role="status"></p>
+        <p class="bib-note">Draft citation; official proceedings metadata will be updated when available.</p>
 
     </section>
 
     <footer>
-        GAIN · ICLR 2027
+        GAIN · ICLR 2027 · <a href="#overview" style="color:inherit">Back to top</a>
     </footer>
 
 <script src="./js/teaser.js"></script>
 <script src="./js/pipeline.js"></script>
+<script src="./js/results.js?v=1"></script>
+<script src="./js/main.js?v=1"></script>
 
 </body>
 </html>
