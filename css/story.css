@@ -389,3 +389,66 @@
 /* V2.0.1 — use the actual approved Version B artwork, not redrawn symbols. */
 .g3-story img.g3-pred-icon,.g3-story img.g3-out-icon {object-fit:contain;object-position:center;filter:none;max-width:none;}
 .g3-row[data-phase="return"] .g3-history img.g3-pred-icon {filter:drop-shadow(0 0 3px rgba(166,140,218,.35));}
+
+
+/* V2.0.2 — selected-class emphasis, scoped to Figure 1 final predictions. */
+#gain-story .g3-result {
+  --result-ink: #a5572d;
+  --result-tint: #f8ebdf;
+  --result-icon-size: 48px;
+  --result-icon-slot: 54px;
+}
+#gain-story .g3-row[data-g3-row="1"] .g3-result {
+  --result-ink: #7255ad;
+  --result-tint: #eee8fa;
+}
+#gain-story .g3-row[data-g3-row="2"] .g3-result {
+  --result-ink: #247d69;
+  --result-tint: #e4f3ed;
+}
+/* Track the computed argmax, rather than relying only on scenario order. */
+#gain-story .g3-result:has(.g3-token[data-token="0"][data-dominant="true"]) {
+  --result-ink: #a5572d;
+  --result-tint: #f8ebdf;
+}
+#gain-story .g3-result:has(.g3-token[data-token="1"][data-dominant="true"]) {
+  --result-ink: #7255ad;
+  --result-tint: #eee8fa;
+}
+#gain-story .g3-result:has(.g3-token[data-token="2"][data-dominant="true"]) {
+  --result-ink: #247d69;
+  --result-tint: #e4f3ed;
+}
+#gain-story .g3-result .g3-result-class {
+  color: var(--result-ink);
+  background: var(--result-tint);
+  font-weight: 700;
+}
+#gain-story .g3-result .g3-token {
+  grid-template-rows: var(--result-icon-slot) 12px;
+}
+#gain-story .g3-result img.g3-out-icon {
+  width: var(--result-icon-size);
+  height: var(--result-icon-size);
+  transform: scale(var(--token-scale, 1));
+}
+#gain-story .g3-result .g3-token[data-dominant="true"] img.g3-out-icon {
+  transform: scale(calc(var(--token-scale, 1) * 1.17));
+}
+#gain-story .g3-result .g3-token[data-dominant="true"] span {
+  color: var(--result-ink);
+  font-weight: 750;
+}
+@media (min-width: 851px) {
+  #gain-story .g3-result .g3-token {flex-basis: 51px;}
+}
+@media (min-width: 621px) and (max-width: 850px) {
+  #gain-story .g3-result {--result-icon-size: 44px; --result-icon-slot: 49px;}
+}
+@media (max-width: 620px) {
+  #gain-story .g3-result {--result-icon-size: 37px; --result-icon-slot: 42px;}
+  #gain-story .g3-result .g3-token {grid-template-rows: var(--result-icon-slot) 11px;}
+}
+@media (max-width: 360px) {
+  #gain-story .g3-result {--result-icon-size: 34px; --result-icon-slot: 38px;}
+}
