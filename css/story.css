@@ -223,3 +223,43 @@
 .g4-bridge {margin-top:10px;}
 @media(min-width:621px){.g5-feature-label{display:none;}.g3-row{padding-top:17px;min-height:95px;}}
 @media(max-width:620px){.g4-bridge{margin-top:9px;}}
+
+/* V1.6: real photographic inputs, lightweight assets, three historical batches. */
+.g6-photo {display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:124/90;}
+.g4-past .g4-period-batches {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+.g4-timeline {grid-template-columns:minmax(0,1.8fr) minmax(0,.95fr) minmax(0,1.12fr);}
+.g4-past .g4-tiles {gap:2px;}
+.g4-past .g4-tiles > img {width:calc((100% - 4px)/3);max-width:45px;min-width:0;flex:0 1 auto;box-shadow:0 1px 3px #394a6620;border:1px solid white;border-radius:4px;}
+.g4-current-thumb img {display:block;width:100%;height:auto;border-radius:4px;}
+.g6-shift {color:#77869a;font-size:8px;white-space:nowrap;}
+.g3-thumb {max-width:89px;}
+.g3-token {flex-basis:47px;}
+.g3-token span {font-size:9px;white-space:nowrap;}
+.g3-pred strong {overflow-wrap:normal;font-size:11.5px;}
+.g3-note {line-height:1.4;}
+@media(max-width:850px) {
+ .g4-timeline {grid-template-columns:minmax(0,1.85fr) minmax(0,.95fr) minmax(0,1.05fr);}
+ .g6-shift {display:none;}
+ .g3-thumb{max-width:78px;}
+ .g3-token span{font-size:8px;}
+}
+@media(max-width:620px) {
+ .g4-timeline {grid-template-columns:1.05fr 1fr;gap:5px;}
+ .g4-past {grid-column:1/-1;}
+ .g4-past .g4-period-title {display:flex;}
+ .g4-past .g4-batch:first-child {display:block;}
+ .g4-past .g4-period-batches {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+ .g4-past .g4-tiles > img {max-width:42px;}
+ .g4-now .g4-current-thumb {max-width:42px;}
+ .g4-now .g4-period-title,.g4-future .g4-period-title{display:block;}
+ .g4-future .g4-period-batches {grid-template-columns:1fr 1fr;}
+ .g4-future .g4-batch:last-child {display:block;}
+ .g4-future .g4-lock-tiles{gap:2px;}
+ .g4-future .g4-lock-tiles>span{min-width:0;}
+ .g3-thumb{max-width:78px;}
+ .g3-pred strong{font-size:10px;}
+ .g3-token{flex-basis:33px;}
+ .g3-token span{font-size:7.5px;}
+ .g3-result-head{gap:2px 3px;}
+}
+@media(max-width:360px){.g3-pred strong{font-size:9px;}.g3-token span{font-size:7px;}}
