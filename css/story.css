@@ -486,3 +486,26 @@
 @media(min-width:851px){#gain-story .g21-model-icon{width:50px;height:50px;} #gain-story .g21-evaluator{padding:9px 10px 8px;gap:6px;}#gain-story .g21-support{font-size:11px;}#gain-story .g21-scale{font-size:10px;}#gain-story .g21-marker{width:15px;height:15px;}}
 @media(max-width:850px){#gain-story .g21-scale{display:grid;grid-template-columns:1fr 1fr;row-gap:4px;} #gain-story .g21-scale>span:first-child{text-align:left;}#gain-story .g21-scale>span:last-child{grid-column:2;grid-row:1;text-align:right;}#gain-story .g21-value{grid-column:1/-1;grid-row:2;} #gain-story .g21-evaluator{gap:4px;padding:7px 6px 6px;}}
 @media(max-width:620px){#gain-story .g21-model-icon{width:36px;height:36px;}#gain-story .g21-support{font-size:9px;}#gain-story .g21-scale{font-size:8px;}#gain-story .g21-evaluator{padding:6px 5px;gap:4px;}#gain-story .g21-track{height:15px;margin-inline:4px;}}
+
+
+/* V2.1.1 — compact context labels, non-numeric gain track, aligned feature flow. */
+#gain-story .g4-history {justify-content:space-between;}
+#gain-story .g4-history-text {flex:0 1 auto;}
+#gain-story .g4-query {justify-content:flex-start;}
+#gain-story .g21-scale {display:flex;justify-content:space-between;align-items:center;}
+#gain-story .g5-feature-core {width:40px;height:40px;}
+@media(min-width:621px){#gain-story .g5-feature {transform:translateY(-10px);}}
+#gain-story .g21-feature-icon {width:100%;height:100%;}
+@media(min-width:621px) and (max-width:850px){
+  #gain-story .g5-feature-core {width:32px;height:32px;}
+}
+@media(max-width:620px){
+  #gain-story .g4-history {justify-content:flex-start;}
+  #gain-story .g4-history-text {flex:1 1 100%;}
+  #gain-story .g3-row {grid-template-columns:minmax(58px,.75fr) 30px minmax(0,1.52fr);}
+  #gain-story .g5-feature-core {width:29px;height:29px;}
+}
+@media(max-width:360px){
+  #gain-story .g3-row {grid-template-columns:minmax(55px,.75fr) 28px minmax(0,1.65fr);column-gap:8px;}
+  #gain-story .g5-feature-core {width:27px;height:27px;}
+}
