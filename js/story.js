@@ -1,4 +1,4 @@
-/* GAIN V1.5 — feature queries and dual history responses from a fixed shared state.
+/* GAIN V1.6 — feature queries and dual history responses from a fixed shared state.
  * The final distributions are computed along the normalized geometric evidence path.
  * Short autoplay on entry; all final states remain visible after playback.
  */
@@ -6,7 +6,7 @@
   'use strict';
   const root=document.getElementById('gain-story');
   if(!root || !root.classList.contains('g3-story'))return;
-  const names=['Fox','Cat','Bird'];
+  const names=['Dog','Cat','Chipmunk'];
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const dot=(a,b)=>a.reduce((n,v,k)=>n+v*b[k],0);
   const argmax=p=>p.indexOf(Math.max(...p));
