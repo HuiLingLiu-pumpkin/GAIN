@@ -302,7 +302,10 @@
   background:linear-gradient(135deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,.18) 53%,rgba(255,255,255,0) 68%);
   opacity:.85;
 }
-.g3-story > *{position:relative;z-index:1;}
+.g3-story > :not(.g3-symbols):not(.g5-network){position:relative;z-index:1;}
+/* SVG definitions and connection overlay must never take up layout space. */
+.g3-story > .g3-symbols{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+.g3-story > .g5-network{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:3;overflow:hidden;pointer-events:none;}
 .g3-row{
   background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,.52));
   border-color:rgba(255,255,255,.92);
@@ -338,14 +341,14 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(201,216,235,.95),0 8px 18px rgba(118,147,185,.16),0 0 10px rgba(119,182,226,.10);
 }
 .g3-row[data-phase="query"] .g5-feature-core{box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 0 0 2px rgba(119,182,226,.25),0 0 18px rgba(119,182,226,.38),0 8px 18px rgba(118,147,185,.18);}
-.g5-network{overflow:visible;}
+.g5-network{overflow:hidden;}
 .g5-wire{stroke-width:1.55;opacity:.52;stroke-linecap:round;stroke-linejoin:round;}
 .g5-wire.forward{opacity:.48;stroke-width:1.2;}
 .g5-trunk{stroke-width:2.2;opacity:.62;}
-.g5-active-wire{fill:none;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;opacity:0;mix-blend-mode:screen;}
+.g5-active-wire{fill:none;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;opacity:0;}
 .g5-active-wire.query{stroke-dasharray:4 4;}
 .g5-active-wire.evaluator{stroke-dasharray:7 4;}
-.g5-signal{opacity:0;stroke:rgba(255,255,255,.86);stroke-width:1.1;mix-blend-mode:screen;}
+.g5-signal{opacity:0;stroke:rgba(255,255,255,.86);stroke-width:1.1;}
 .g5-signal.query{r:3.7px;}
 .g5-signal.proposal{r:4.1px;}
 .g5-signal.evaluator{r:3.5px;}
@@ -366,3 +369,19 @@
   .g3-story{box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 14px 26px rgba(70,88,121,.08);}
   .g4-history::after{width:62px;height:62px;right:4px;top:22px;}
 }
+
+/* V1.8.1: stable, visible glass-flow overlay on a light canvas. */
+.g4-history::before,.g4-history::after {z-index:0;}
+.g4-history > * {position:relative;z-index:1;}
+.g5-rail-halo {fill:none;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;opacity:.17;pointer-events:none;}
+.g5-wire.query,.g5-active-wire.query {stroke:#527fae;}
+.g5-wire.proposal,.g5-active-wire.proposal {stroke:#9273ce;}
+.g5-wire.evaluator,.g5-active-wire.evaluator {stroke:#7565ba;}
+.g5-wire {opacity:.66;stroke-width:1.35;}
+.g5-trunk {stroke-width:1.85;}
+.g5-active-wire {stroke-width:2.5;mix-blend-mode:normal;filter:drop-shadow(0 0 2px rgba(127,111,194,.30));}
+.g5-signal {mix-blend-mode:normal;filter:drop-shadow(0 0 3px rgba(117,100,188,.55));}
+.g5-legend .g5-key-query {border-top-color:#527fae;}
+.g5-legend .g5-key-eval {border-top-color:#7565ba;}
+.g5-legend i {border-top-color:#9273ce;}
+@media(prefers-reduced-motion:reduce){.g5-active-wire,.g5-signal {display:none;}}
