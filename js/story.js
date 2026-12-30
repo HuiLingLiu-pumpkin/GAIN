@@ -57,7 +57,7 @@
   const thumbs=[...root.querySelectorAll('[data-g4-current]')];
   const network=document.createElementNS('http://www.w3.org/2000/svg','svg');
   network.setAttribute('class','g5-network');network.setAttribute('aria-hidden','true');network.setAttribute('focusable','false');root.append(network);
-  let links=[], resizeFrame=0;
+  let links=[], resizeFrame=0, lastGeometry="";
   const num=x=>Number(x.toFixed(2));
   function rounded(points,radius=5){
     const f=p=>`${num(p[0])} ${num(p[1])}`;
@@ -71,7 +71,7 @@
     }
     return d+` L${f(points[points.length-1])}`;
   }
-  const colors={query:'#77b6e2',proposal:'#af93ff',evaluator:'#8b83f3',forward:'#b5c4d8'};
+  const colors={query:'#527fae',proposal:'#9273ce',evaluator:'#7565ba',forward:'#a3b6cb'};
   function redraw(){
     const rect=root.getBoundingClientRect(),originX=rect.left+root.clientLeft,originY=rect.top+root.clientTop;
     const b=el=>{const z=el.getBoundingClientRect();return {left:z.left-originX,top:z.top-originY,right:z.right-originX,bottom:z.bottom-originY,cx:(z.left+z.right)/2-originX,cy:(z.top+z.bottom)/2-originY};};
@@ -85,24 +85,15 @@
     const qHead=mobile?[qPort,[qX,qPort[1]]]:[qPort];
     const hHead=mobile?[hPort,[hX,hPort[1]]]:[hPort];
     const qYlast=last.top+6.5,hYlast=mobile?b(rows[rows.length-1].el.querySelector('.g3-gate-svg')).cy:last.top+14;
-    const defs=`<defs>
-      ${Object.entries(colors).map(([k,c])=>`<marker id="g5-arrow-${k}" markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L5 2.5 L0 5 L1.4 2.5 Z" fill="${c}"/></marker>`).join('')}
-      <linearGradient id="g5-rail-query" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#d7ebf8"/><stop offset="50%" stop-color="#9eceef"/><stop offset="100%" stop-color="#7fb9e3"/></linearGradient>
-      <linearGradient id="g5-rail-proposal" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#efe6ff"/><stop offset="55%" stop-color="#c7b2ff"/><stop offset="100%" stop-color="#af93ff"/></linearGradient>
-      <linearGradient id="g5-rail-evaluator" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#edeaff"/><stop offset="55%" stop-color="#b0aff9"/><stop offset="100%" stop-color="#8b83f3"/></linearGradient>
-      <linearGradient id="g5-flow-query" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#bce0f7"/><stop offset="55%" stop-color="#77b6e2"/><stop offset="100%" stop-color="#4f9cd8"/></linearGradient>
-      <linearGradient id="g5-flow-proposal" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#e8dfff"/><stop offset="55%" stop-color="#c0a8ff"/><stop offset="100%" stop-color="#af93ff"/></linearGradient>
-      <linearGradient id="g5-flow-evaluator" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#e7e5ff"/><stop offset="55%" stop-color="#a2a0fb"/><stop offset="100%" stop-color="#8b83f3"/></linearGradient>
-      ${['query','proposal','evaluator'].map(k=>`<filter id="g5-soft-${k}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.3"/></filter>`).join('')}
-      ${['query','proposal','evaluator'].map(k=>`<filter id="g5-glow-${k}" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join('')}
-      ${['query','proposal','evaluator'].map(k=>`<filter id="g5-orb-${k}" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join('')}
-    </defs>`;
-    const strokeRef=kind=>kind==='forward'?colors.forward:`url(#g5-rail-${kind})`;
-    const flowRef=kind=>`url(#g5-flow-${kind})`;
-    const wire=(kind,pts,arrow=false,trunk=false)=>`<path class="g5-wire ${kind}${trunk?' g5-trunk':''}" d="${rounded(pts)}" stroke="${strokeRef(kind)}"${kind!=='forward'?` filter="url(#g5-soft-${kind})"`:''}${arrow?` marker-end="url(#g5-arrow-${kind})"`:''}/>`;
+    const defs=`<defs>${Object.entries(colors).map(([k,c])=>`<marker id="g5-arrow-${k}" markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L5 2.5 L0 5 L1.4 2.5 Z" fill="${c}"/></marker>`).join('')}</defs>`;
+    const wire=(kind,pts,arrow=false,trunk=false)=>{
+      const d=rounded(pts);
+      const halo=kind==='forward'?'':`<path class="g5-rail-halo" d="${d}" stroke="${colors[kind]}"/>`;
+      return halo+`<path class="g5-wire ${kind}${trunk?' g5-trunk':''}" d="${d}"${arrow?` marker-end="url(#g5-arrow-${kind})"`:''}/>`;
+    };
     let base=wire('query',[[qX,qYlast],...qHead.slice().reverse()],true,true)+wire('proposal',[...hHead,[hX,hYlast]],false,true), animated='';
     // The two hub ports are shared by every sample; the query is read-only.
-    const port=(pt,fill,kind='')=>`<circle class="g5-port ${kind}" cx="${num(pt[0])}" cy="${num(pt[1])}" r="3.1" fill="${fill}"${kind?` filter="url(#g5-orb-${kind})"`:''}/>`;
+    const port=(pt,fill,kind='')=>`<circle class="g5-port ${kind}" cx="${num(pt[0])}" cy="${num(pt[1])}" r="3.1" fill="${fill}"/>`;
     base+=port(qPort,colors.query,'query')+port(hPort,colors.proposal,'proposal');
     const past=b(root.querySelector('.g4-past'));
     const historyFeed=[[past.cx,past.bottom+1],[past.cx,hb.top-1]];
@@ -124,10 +115,14 @@
       base+=wire('query',qBranch,false)+wire('proposal',pBranch,true)+wire('evaluator',eBranch,true);
       base+=port([qX,qY],colors.query,'query')+port([hX,pY],colors.proposal,'proposal')+port(eBranch[0],colors.evaluator,'evaluator');
       [['query',qp],['proposal',pp],['evaluator',ep]].forEach(([kind,pts])=>{
-        animated+=`<path class="g5-active-wire ${kind}" data-g5-path="${i}-${kind}" d="${rounded(pts)}" stroke="${flowRef(kind)}" filter="url(#g5-glow-${kind})"/><circle class="g5-signal ${kind}" data-g5-signal="${i}-${kind}" r="3.6" fill="${colors[kind]}" filter="url(#g5-orb-${kind})"/>`;
+        animated+=`<path class="g5-active-wire ${kind}" data-g5-path="${i}-${kind}" d="${rounded(pts)}"/><circle class="g5-signal ${kind}" data-g5-signal="${i}-${kind}" r="3.6" fill="${colors[kind]}"/>`;
       });
     });
-    network.setAttribute('viewBox',`0 0 ${root.clientWidth} ${root.clientHeight}`);
+    const vb=`0 0 ${root.clientWidth} ${root.clientHeight}`;
+    const geometry=vb+base+animated;
+    if(geometry===lastGeometry)return;
+    lastGeometry=geometry;
+    network.setAttribute('viewBox',vb);
     network.innerHTML=defs+base+animated;
     links=rows.map((_,i)=>Object.fromEntries(['query','proposal','evaluator'].map(k=>{
       const path=network.querySelector(`[data-g5-path="${i}-${k}"]`),particle=network.querySelector(`[data-g5-signal="${i}-${k}"]`);
