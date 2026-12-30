@@ -385,3 +385,21 @@
 .g5-legend .g5-key-eval {border-top-color:#7565ba;}
 .g5-legend i {border-top-color:#9273ce;}
 @media(prefers-reduced-motion:reduce){.g5-active-wire,.g5-signal {display:none;}}
+
+
+/* V1.9 — actual Liquid Glass icon redraw */
+.g3-symbols{position:absolute;width:0;height:0;overflow:hidden;}
+.g3-pred-icon,.g3-out-icon{overflow:visible;}
+.g3-pred-icon use,.g3-out-icon use{filter:drop-shadow(0 6px 10px rgba(83,96,126,.12));}
+.g4-history-heading{display:inline-flex;align-items:center;gap:8px;}
+.g4-history-icon{width:22px;height:22px;flex:none;filter:drop-shadow(0 4px 8px rgba(122,108,173,.16));}
+.g4-history-text strong{display:inline-block;vertical-align:middle;}
+.g5-feature-core{padding:0;background:transparent !important;box-shadow:none !important;border:none !important;}
+.g5-feature-core svg{width:28px;height:28px;overflow:visible;filter:drop-shadow(0 7px 12px rgba(98,132,170,.16));}
+.g3-pred{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.34));}
+.g3-result{background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,.38));}
+.g3-token{position:relative;}
+.g3-token::before{content:"";position:absolute;inset:6px 6px auto; height:18px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));opacity:.6;pointer-events:none;}
+.g3-result-class{letter-spacing:.01em;}
+@media(max-width:850px){.g4-history-icon{width:20px;height:20px}.g5-feature-core svg{width:24px;height:24px}}
+@media(max-width:620px){.g4-history-heading{gap:6px}.g4-history-icon{width:18px;height:18px}.g5-feature-core svg{width:22px;height:22px}}
