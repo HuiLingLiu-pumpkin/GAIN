@@ -385,3 +385,7 @@
 .g5-legend .g5-key-eval {border-top-color:#7565ba;}
 .g5-legend i {border-top-color:#9273ce;}
 @media(prefers-reduced-motion:reduce){.g5-active-wire,.g5-signal {display:none;}}
+
+/* V2.0.1 — use the actual approved Version B artwork, not redrawn symbols. */
+.g3-story img.g3-pred-icon,.g3-story img.g3-out-icon {object-fit:contain;object-position:center;filter:none;max-width:none;}
+.g3-row[data-phase="return"] .g3-history img.g3-pred-icon {filter:drop-shadow(0 0 3px rgba(166,140,218,.35));}
