@@ -1,4 +1,4 @@
-/* GAIN V1.6 — feature queries and dual history responses from a fixed shared state.
+/* GAIN V2.1 — feature queries and dual history responses from a fixed shared state.
  * The final distributions are computed along the normalized geometric evidence path.
  * Short autoplay on entry; all final states remain visible after playback.
  */
@@ -26,9 +26,9 @@
   }
   const rows=[...root.querySelectorAll('[data-g3-row]')].map(el=>{
     const s=JSON.parse(el.dataset.source),q=JSON.parse(el.dataset.proposal),e=JSON.parse(el.dataset.evaluator);
-    const m=model(s,q,e), tokens=[...el.querySelectorAll('[data-token]')], beads=[...el.querySelectorAll('.g3-bead')];
+    const m=model(s,q,e), tokens=[...el.querySelectorAll('[data-token]')], track=el.querySelector('[data-gain-track]');
     const result=el.querySelector('[data-result-class]'), group=el.querySelector('.g3-tokens');
-    return {el,s,q,e,...m,tokens,beads,result,group};
+    return {el,s,q,e,...m,tokens,track,value:track.querySelector('[data-gain-value]'),result,group};
   });
   const scale=p=>.41+.61*Math.sqrt(p);
   const clamp=x=>Math.max(0,Math.min(1,x));
@@ -39,16 +39,12 @@
     if(r.result.textContent!==names[k])r.result.textContent=names[k];
     if(final){r.group.setAttribute('aria-label','Illustrative final distribution: '+p.map((v,j)=>`${names[j]} ${(v*100).toFixed(1)}%`).join(', '));}
   }
-  const cubic=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d;};
-  function bead(r,j,progress,opacity){
-    const b=r.beads[j];
-    if(opacity<=0){b.style.opacity='0';return;}
-    const t=clamp(progress);
-    let x,y;
-    if(j===0){x=cubic(2,27,38,60,t);y=cubic(11,11,13,26,t);}
-    else if(j===1){x=cubic(2,27,38,60,t);y=cubic(42,42,39,26,t);}
-    else{x=136+48*t;y=26;}
-    b.setAttribute('cx',x.toFixed(2));b.setAttribute('cy',y.toFixed(2));b.style.opacity=String(clamp(opacity));
+  function setTrack(r,l,settled){
+    const v=clamp(l), value=(settled?'λ* = ':'λ = ')+v.toFixed(2);
+    r.track.style.setProperty('--gain-position',`${v*100}%`);
+    r.track.dataset.settled=String(settled);
+    if(r.value.textContent!==value)r.value.textContent=value;
+    if(settled)r.track.setAttribute('aria-label',`${r.track.querySelector('.g21-support').textContent}. Optimal intervention strength ${v.toFixed(2)}, from source zero to proposal one.`);
   }
   // Visual connections: current features query the SAME fixed historical state.
   // Solid return = proposal, dashed return = posterior-predictive evaluator.
@@ -57,7 +53,7 @@
   const thumbs=[...root.querySelectorAll('[data-g4-current]')];
   const network=document.createElementNS('http://www.w3.org/2000/svg','svg');
   network.setAttribute('class','g5-network');network.setAttribute('aria-hidden','true');network.setAttribute('focusable','false');root.append(network);
-  let links=[], resizeFrame=0, lastGeometry="";
+  let links=[], outputLinks=[], resizeFrame=0, lastGeometry="";
   const num=x=>Number(x.toFixed(2));
   function rounded(points,radius=5){
     const f=p=>`${num(p[0])} ${num(p[1])}`;
@@ -84,7 +80,7 @@
     const hPort=mobile?[hb.left+1,hb.cy+5]:[hX,hb.bottom-1];
     const qHead=mobile?[qPort,[qX,qPort[1]]]:[qPort];
     const hHead=mobile?[hPort,[hX,hPort[1]]]:[hPort];
-    const qYlast=last.top+6.5,hYlast=mobile?b(rows[rows.length-1].el.querySelector('.g3-gate-svg')).cy:last.top+14;
+    const qYlast=last.top+6.5,hYlast=mobile?b(rows[rows.length-1].el.querySelector('[data-gain-track]')).cy:last.top+14;
     const defs=`<defs>${Object.entries(colors).map(([k,c])=>`<marker id="g5-arrow-${k}" markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L5 2.5 L0 5 L1.4 2.5 Z" fill="${c}"/></marker>`).join('')}</defs>`;
     const wire=(kind,pts,arrow=false,trunk=false)=>{
       const d=rounded(pts);
@@ -101,7 +97,7 @@
     rows.forEach((r,i)=>{
       const row=b(r.el), thumb=b(r.el.querySelector('.g3-thumb')), feat=b(r.el.querySelector('.g5-feature-core'));
       const source=b(r.el.querySelector('.g3-source .g3-pred-icon')), prop=b(r.el.querySelector('.g3-history .g3-pred-icon'));
-      const gate=b(r.el.querySelector('.g3-gate-svg'));
+      const gate=b(r.el.querySelector('[data-gain-track]'));
       const qY=row.top+6.5, pY=row.top+13.5, eY=row.top+6.5;
       const qBranch=[[feat.cx,feat.top-1],[feat.cx,qY],[qX,qY]];
       const pBranch=mobile?[[hX,pY],[row.right-4,pY],[row.right-4,prop.cy],[prop.right+1.5,prop.cy]]:[[hX,pY],[prop.cx,pY],[prop.cx,prop.top-1.5]];
@@ -113,6 +109,13 @@
       if(f1[1][0]-f1[0][0]>4)base+=wire('forward',f1,true);
       if(f2[1][0]-f2[0][0]>4)base+=wire('forward',f2,true);
       base+=wire('query',qBranch,false)+wire('proposal',pBranch,true)+wire('evaluator',eBranch,true);
+      const resultBox=b(r.el.querySelector('.g3-result'));
+      const a=gate.right+2, z=resultBox.left-2, y=gate.cy;
+      if(z-a>7){
+        const ink=['#8198b5','#9b87c9','#66a998'][i];
+        base+=`<path class="g21-output-arrow" style="--arrow-ink:${ink}" d="M${num(a)} ${num(y)} H${num(z-1)} m-4 -3 4 3 -4 3"/>`;
+        animated+=`<circle class="g21-output-signal" data-g21-output="${i}" data-x0="${num(a)}" data-x1="${num(z-1)}" cy="${num(y)}" r="2.7" stroke="${ink}"/>`;
+      }
       base+=port([qX,qY],colors.query,'query')+port([hX,pY],colors.proposal,'proposal')+port(eBranch[0],colors.evaluator,'evaluator');
       [['query',qp],['proposal',pp],['evaluator',ep]].forEach(([kind,pts])=>{
         animated+=`<path class="g5-active-wire ${kind}" data-g5-path="${i}-${kind}" d="${rounded(pts)}"/><circle class="g5-signal ${kind}" data-g5-signal="${i}-${kind}" r="3.6" fill="${colors[kind]}"/>`;
@@ -128,6 +131,7 @@
       const path=network.querySelector(`[data-g5-path="${i}-${k}"]`),particle=network.querySelector(`[data-g5-signal="${i}-${k}"]`);
       return [k,{path,particle,len:path.getTotalLength()}];
     })));
+    outputLinks=rows.map((_,i)=>network.querySelector(`[data-g21-output="${i}"]`));
   }
   function scheduleRedraw(){if(resizeFrame)cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;redraw();});}
   function signal(i,kind,progress,active){
@@ -136,13 +140,18 @@
     link.particle.style.opacity=active?'1':'0';
     if(active){const pt=link.path.getPointAtLength(link.len*clamp(progress));link.particle.setAttribute('cx',num(pt.x));link.particle.setAttribute('cy',num(pt.y));}
   }
-  function clearSignals(i){['query','proposal','evaluator'].forEach(kind=>signal(i,kind,0,false));}
+  function outputSignal(i,progress,active){
+    const el=outputLinks[i]; if(!el)return;
+    el.style.opacity=active?'1':'0';
+    if(active)el.setAttribute('cx',num(Number(el.dataset.x0)+(Number(el.dataset.x1)-Number(el.dataset.x0))*clamp(progress)));
+  }
+  function clearSignals(i){['query','proposal','evaluator'].forEach(kind=>signal(i,kind,0,false));outputSignal(i,0,false);}
   let raf=0, running=false, inView=false;
   const CONTEXT=850, DURATION=2000, STEP=2000;
-  function finalRow(r,i){r.el.dataset.active='false';r.el.dataset.phase='done';r.beads.forEach(b=>b.style.opacity='0');clearSignals(i);showPrediction(r,r.path(r.lambda),true);}
+  function finalRow(r,i){r.el.dataset.active='false';r.el.dataset.phase='done';clearSignals(i);setTrack(r,r.lambda,true);showPrediction(r,r.path(r.lambda),true);}
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;running=false;root.dataset.playing='false';root.dataset.context='done';hub.dataset.querying='false';thumbs.forEach(el=>el.dataset.active='false');rows.forEach(finalRow);}
   function animateRow(r,i,elapsed){
-    if(elapsed<0){r.el.dataset.active='false';r.el.dataset.phase='pending';r.beads.forEach(b=>b.style.opacity='0');clearSignals(i);return;}
+    if(elapsed<0){r.el.dataset.active='false';r.el.dataset.phase='pending';clearSignals(i);setTrack(r,0,false);return;}
     if(elapsed>=DURATION){finalRow(r,i);return;}
     r.el.dataset.active='true';
     const phase=elapsed<240?'input':elapsed<660?'query':elapsed<1120?'return':elapsed<1580?'evaluate':'output';
@@ -151,11 +160,9 @@
     signal(i,'query',(elapsed-240)/420,phase==='query');
     signal(i,'proposal',(elapsed-660)/410,elapsed>=660&&elapsed<1070);
     signal(i,'evaluator',(elapsed-710)/410,elapsed>=710&&elapsed<1120);
-    const incoming=clamp((elapsed-1120)/430),incomingOpacity=elapsed>=1120&&elapsed<1550?Math.sin(Math.PI*incoming):0;
-    bead(r,0,incoming,incomingOpacity*(1-r.lambda));
-    bead(r,1,incoming,incomingOpacity*r.lambda);
-    const outgoing=clamp((elapsed-1570)/360),outgoingOpacity=elapsed>=1570&&elapsed<1930?Math.sin(Math.PI*outgoing):0;
-    bead(r,2,outgoing,outgoingOpacity);
+    const progress=ease(clamp((elapsed-1120)/460));
+    setTrack(r,r.lambda*progress,elapsed>=1580);
+    outputSignal(i,(elapsed-1580)/350,elapsed>=1580&&elapsed<1930);
     if(elapsed>=1580)showPrediction(r,r.path(r.lambda),true);
   }
   function play(){
