@@ -1,4 +1,4 @@
-/* GAIN V1.3 — three different synthetic input cases, no controls or math panel.
+/* GAIN V1.4 — causal batch timeline, shared history, three cases; no controls or math panel.
  * The final distributions are computed along the normalized geometric evidence path.
  * Short autoplay on entry; all final states remain visible after playback.
  */
@@ -51,21 +51,23 @@
     b.setAttribute('cx',x.toFixed(2));b.setAttribute('cy',y.toFixed(2));b.style.opacity=String(clamp(opacity));
   }
   let raf=0, running=false, inView=false;
-  const STEP=1230, DURATION=1660; // Last row completes at 4.12 seconds.
+  const CONTEXT=1200, STEP=1150, DURATION=1900; // Fixed history first; then staggered sample-wise illustration.
   function finalRow(r){r.el.dataset.active='false';r.el.dataset.phase='done';r.beads.forEach(b=>b.style.opacity='0');showPrediction(r,r.path(r.lambda),true);}
-  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;running=false;root.dataset.playing='false';rows.forEach(finalRow);}
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;running=false;root.dataset.playing='false';root.dataset.context='done';root.querySelectorAll('[data-g4-current]').forEach(el=>el.dataset.active='false');rows.forEach(finalRow);}
   function animateRow(r,elapsed){
-    if(elapsed<0 || elapsed>=DURATION){finalRow(r);return;}
+    if(elapsed<0){r.el.dataset.active='false';r.el.dataset.phase='pending';r.beads.forEach(b=>b.style.opacity='0');return;}
+    if(elapsed>=DURATION){finalRow(r);return;}
     r.el.dataset.active='true';
-    const phase=elapsed<310?'input':elapsed<1040?'evaluate':'output';
+    const phase=elapsed<360?'input':elapsed<750?'propose':elapsed<1320?'evaluate':'output';
     if(r.el.dataset.phase!==phase)r.el.dataset.phase=phase;
-    const incoming=clamp((elapsed-310)/610), incomingOpacity=elapsed>=310&&elapsed<920?Math.sin(Math.PI*incoming):0;
+    const incoming=clamp((elapsed-730)/570), incomingOpacity=elapsed>=730&&elapsed<1300?Math.sin(Math.PI*incoming):0;
     bead(r,0,incoming,incomingOpacity*(.25+.75*(1-r.lambda)));
     bead(r,1,incoming,incomingOpacity*(.25+.75*r.lambda));
-    const outgoing=clamp((elapsed-900)/460), outgoingOpacity=elapsed>=900&&elapsed<1360?Math.sin(Math.PI*outgoing):0;
+    const outgoing=clamp((elapsed-1290)/420), outgoingOpacity=elapsed>=1290&&elapsed<1710?Math.sin(Math.PI*outgoing):0;
     bead(r,2,outgoing,outgoingOpacity);
-    const correction=ease(clamp((elapsed-900)/600));
-    showPrediction(r,r.path(correction*r.lambda),correction===1);
+    // Reveal only the already computed final distribution after evidence evaluation.
+    // The opacity / particle animation describes the causal order, not a changing pre-batch state.
+    if(elapsed>=1320)showPrediction(r,r.path(r.lambda),true);
   }
   function play(){
     if(running || reduced.matches || document.hidden)return;
@@ -73,8 +75,10 @@
     function tick(now){
       if(start===null)start=now;
       const t=now-start;
-      rows.forEach((r,i)=>animateRow(r,t-i*STEP));
-      if(t<STEP*(rows.length-1)+DURATION)raf=requestAnimationFrame(tick);else stop();
+      root.dataset.context=t<650?'history':t<CONTEXT?'current':'predict';
+      rows.forEach((r,i)=>animateRow(r,t-CONTEXT-i*STEP));
+      root.querySelectorAll('[data-g4-current]').forEach((el,i)=>el.dataset.active=String(t>=CONTEXT+i*STEP&&t<CONTEXT+i*STEP+360));
+      if(t<CONTEXT+STEP*(rows.length-1)+DURATION)raf=requestAnimationFrame(tick);else stop();
     }
     raf=requestAnimationFrame(tick);
   }
