@@ -1,4 +1,4 @@
-/* GAIN V2.1 — feature queries and dual history responses from a fixed shared state.
+/* GAIN V2.1.1 — feature queries and dual history responses from a fixed shared state.
  * The final distributions are computed along the normalized geometric evidence path.
  * Short autoplay on entry; all final states remain visible after playback.
  */
@@ -28,7 +28,7 @@
     const s=JSON.parse(el.dataset.source),q=JSON.parse(el.dataset.proposal),e=JSON.parse(el.dataset.evaluator);
     const m=model(s,q,e), tokens=[...el.querySelectorAll('[data-token]')], track=el.querySelector('[data-gain-track]');
     const result=el.querySelector('[data-result-class]'), group=el.querySelector('.g3-tokens');
-    return {el,s,q,e,...m,tokens,track,value:track.querySelector('[data-gain-value]'),result,group};
+    return {el,s,q,e,...m,tokens,track,result,group};
   });
   const scale=p=>.41+.61*Math.sqrt(p);
   const clamp=x=>Math.max(0,Math.min(1,x));
@@ -40,10 +40,9 @@
     if(final){r.group.setAttribute('aria-label','Illustrative final distribution: '+p.map((v,j)=>`${names[j]} ${(v*100).toFixed(1)}%`).join(', '));}
   }
   function setTrack(r,l,settled){
-    const v=clamp(l), value=(settled?'λ* = ':'λ = ')+v.toFixed(2);
+    const v=clamp(l);
     r.track.style.setProperty('--gain-position',`${v*100}%`);
     r.track.dataset.settled=String(settled);
-    if(r.value.textContent!==value)r.value.textContent=value;
     if(settled)r.track.setAttribute('aria-label',`${r.track.querySelector('.g21-support').textContent}. Optimal intervention strength ${v.toFixed(2)}, from source zero to proposal one.`);
   }
   // Visual connections: current features query the SAME fixed historical state.
@@ -105,7 +104,10 @@
       const qp=[...qBranch,...qHead.slice().reverse()];
       const pp=[...hHead,...pBranch];const ep=[...hHead,...eBranch];
       // Thin input/feature/source links: no direct source-prediction-to-history dependency.
-      const f1=[[thumb.right+2,thumb.cy],[feat.left-2,feat.cy]],f2=[[feat.right+2,feat.cy],[source.left-2,source.cy]];
+      // A shared y-coordinate keeps both feed-forward arrows horizontal.
+      // Use the feature's visual center, not the differing centers of the labelled cards.
+      const flowY=feat.cy, inset=mobile?1:2;
+      const f1=[[thumb.right+inset,flowY],[feat.left-inset,flowY]],f2=[[feat.right+inset,flowY],[source.left-inset,flowY]];
       if(f1[1][0]-f1[0][0]>4)base+=wire('forward',f1,true);
       if(f2[1][0]-f2[0][0]>4)base+=wire('forward',f2,true);
       base+=wire('query',qBranch,false)+wire('proposal',pBranch,true)+wire('evaluator',eBranch,true);
